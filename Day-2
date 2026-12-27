@@ -94,4 +94,67 @@ SPACE - O(1)
 ------------------------
 ------------------------
 
+## Question - 3
+## Majority Element - 1
+## LeetCode - 169 
+# Brute Force 
+# TLE 
+class Solution {
+    public int majorityElement(int[] nums) {
+        int n = nums.length;
+        for(int i = 0; i < n; i++) {
+            int count = 0;
+            for(int j = 0; j < n; j++) {
+                if(nums[i] == nums[j]){
+                    count++;
+                }
+            }
+            if(count > n / 2){
+                return nums[i];
+            }
+        }
+        return -1;
+    }
+}
+TIME - O(N^2)
+SPACE - O(1)
+-----------------------
+
+# Better 
+# Sorting 
+class Solution {
+    public int majorityElement(int[] nums) {
+        Arrays.sort(nums);
+        int n = nums.length;
+        return nums[n / 2];
+    }
+}
+TIME - O(NLogN)
+SPACE - O(1)
+-----------------------
+
+# Optimal Approach 
+class Solution {
+    public int majorityElement(int[] nums) {
+        int n = nums.length;
+        int candidate = 0;
+        int vote = 0;
+        for(int i = 0; i < n; i++) {
+            if(vote == 0){
+                candidate = nums[i];
+                vote = 1;
+            } else if (nums[i] == candidate){
+                vote++;
+            } else {
+                vote--;
+            }
+        }
+        return candidate;
+    }
+}
+TIME - O(N)
+SPACE - O(1)
+------------------------
+------------------------
+
 
