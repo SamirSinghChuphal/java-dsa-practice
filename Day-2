@@ -47,3 +47,26 @@ TIME - O(N)
 SPACE - O(1)
 -----------------------
 -----------------------
+
+## Question - 2
+## Maximum Subarray 
+## LeetCode - 53
+# Brute Force 
+TLE
+class Solution {
+    public int maxSubArray(int[] nums) {
+        int maxSum = Integer.MIN_VALUE;
+        for(int i = 0; i < nums.length; i++) {
+            int sum = 0;
+            for(int j = i; j < nums.length; j++) {
+                sum = sum + nums[j];
+                maxSum = Math.max(maxSum, sum);
+            }
+        }
+        return maxSum;
+    }
+}
+TIME - O(N^2)
+SPACE - O(1)
+-----------------------
+
