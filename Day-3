@@ -174,3 +174,23 @@ Time Complexity--O(n)
 Space Complexity--O(1)
 ------------------------
 ------------------------
+
+## Question - 4
+## Leetcode - 796
+## Rotate String
+# Brute
+class Solution {
+    public boolean rotateString(String s, String goal) {
+        for(int i=0;i<s.length();i++){
+            String rotated =s.substring(i)+s.substring(0,i);
+            if(rotated.equals(goal)){
+                return true;
+            }
+        }
+        return false;
+        
+    }
+}
+Time Complexity--O(n^2)
+Space Complexity--O(n)
+-------------------------
