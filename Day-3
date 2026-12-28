@@ -1,7 +1,10 @@
+-----------------------
+-----------------------
 ## Question -1
 ## Leetcode -128
 ## Longest Consecutive Sequence
 # Brute Force
+# RF
 class Solution {
     public int longestConsecutive(int[] nums) {
         int longest=0;
@@ -32,3 +35,30 @@ class Solution {
 }
 Time Complexity--O(n^3)
 Space Complexity--O(1)
+---------------------
+
+# Better
+# RF
+class Solution {
+    public int longestConsecutive(int[] nums) {
+        int n=nums.length;
+        Arrays.sort(nums);
+        int length=1;
+        int longest=1;
+        for(int i=1;i<n;i++){
+            if(nums[i]==nums[i-1]){
+                continue;
+            }
+            if(nums[i]==nums[i-1]+1){
+                length++;
+            }else{
+                length=1;
+            }
+            longest=Math.max(longest,length);
+        }
+        return longest;
+    }
+}
+Time Complexity--O(nlogn)
+Space Complexity--O(1)
+-----------------------
