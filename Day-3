@@ -125,3 +125,25 @@ Time Complexity--O(n)
 Space Complexity--O(n)
 --------------------
 --------------------
+
+## Question - 3
+## Leetcode - 242
+## Valid Anagram
+## Using Sorting
+class Solution {
+    public boolean isAnagram(String s, String t) {
+        char[] sa=s.toCharArray();
+        Arrays.sort(sa);
+        char[] ta=t.toCharArray();
+        Arrays.sort(ta);
+
+        if(Arrays.equals(sa,ta)){
+            return true;
+        }
+        return false;
+        
+    }
+}
+Time Complexity--O(nlogn)
+Space Complexity--O(n)
+----------------------
