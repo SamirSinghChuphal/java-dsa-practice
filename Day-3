@@ -62,3 +62,34 @@ class Solution {
 Time Complexity--O(nlogn)
 Space Complexity--O(1)
 -----------------------
+
+# Optimal
+# HashSet
+class Solution {
+    public int longestConsecutive(int[] nums) {
+        int n = nums.length;
+        Set<Integer> set = new HashSet<>();
+        int longest = 0;
+        for (int i = 0; i < n; i++) {
+            set.add(nums[i]);
+        }
+        for (int current : set) {
+            if (!set.contains(current - 1)) {
+                int correctNumber = current;
+                int length = 1;
+
+                while (set.contains(correctNumber + 1)) {
+                    correctNumber = correctNumber + 1;
+                    length++;
+
+                }
+                longest = Math.max(longest, length);
+            }
+        }
+        return longest;
+    }
+}
+Time Complexity--O(n)
+Space Complexity--O(n)
+-----------------------
+-----------------------
