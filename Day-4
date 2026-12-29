@@ -1,5 +1,6 @@
 -----------------------
 -----------------------
+
 ## Question - 1
 ## Leetcode - 206
 ## Reverse Linked List
@@ -17,3 +18,27 @@ class Solution {
         return prev;
     }
 }
+Time Complexity--O(n)
+Space Complexity--O(1)
+------------------------
+------------------------
+
+## Question - 2
+## Leetcode - 876
+## Middle of the Linked List
+class Solution {
+    public ListNode middleNode(ListNode head) {
+        ListNode slow=head;
+        ListNode fast=head;
+        while(fast !=null && fast.next !=null){
+            slow=slow.next;
+            fast=fast.next.next;
+        }
+        return slow;
+    }
+}
+Time Complexity--O(n)
+Space Complexity--O(1)
+-------------------------
+-------------------------
+
