@@ -87,7 +87,6 @@ Space Complexity--O(n)
 ## Question - 4
 ## Leetcode - 150
 ## Evaluate Reverse Polish Notation
-## Long Code
 class Solution {
     public int evalRPN(String[] tokens) {
         Stack<Integer> st=new Stack<>();
