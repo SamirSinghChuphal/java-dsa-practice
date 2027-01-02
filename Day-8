@@ -99,3 +99,54 @@ Time Complexity--O(n)
 Space Complexity--O(n)
 ------------------------
 ------------------------
+
+## RECURSION
+## Question - 4
+## Factorial of a number
+class Solution {
+    public long factorial(int n) {
+        if(n==0 || n==1){
+            return 1;
+        }
+        return n*factorial(n-1);
+    }
+}
+Time Complexity--O(2^n)
+Space Complexity--O(n)
+--------------------------
+--------------------------
+
+## Question - 5
+## Fibonacci Number
+class Solution {
+    public int fib(int n) {
+        if(n==0){
+            return 0;
+        }else if(n==1){
+            return 1;
+        }
+        return fib(n-1)+fib(n-2);
+    }
+}
+Time Complexity--O(2^n)
+Space Complexity--O(n)
+--------------------------
+--------------------------
+
+## Question - 6
+## Binary String without Consective 1's 
+class Solution {
+    int countStrings(int n) {
+        // base condition
+        if(n == 1) return 2;
+        if(n == 2) return 3;
+        // logic 
+        return countStrings(n - 1) + countStrings(n - 2);
+    }
+}
+Time Complexity--O(2^n)
+Space Complexity--O(n)
+--------------------------
+--------------------------
+
+
