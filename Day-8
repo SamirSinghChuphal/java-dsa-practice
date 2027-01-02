@@ -37,3 +37,30 @@ Time Complexity--O(n)
 Space Complexity--O(n)
 -----------------------
 -----------------------
+
+## Question - 2
+## Leetcode - 1544
+## Make The String Great
+class Solution {
+    public String makeGood(String s) {
+        Stack<Character> st=new Stack<>();
+
+        for(char c: s.toCharArray()){
+            if(!st.isEmpty() && Math.abs(c-st.peek())==32){
+                st.pop();
+            }else{
+                st.push(c);
+            }
+        } 
+        StringBuilder result=new StringBuilder();
+
+        while(!st.isEmpty()){
+            result.append(st.pop());
+        }
+        return result.reverse().toString();
+    }
+}
+Time Complexity--O(n)
+Space Complexity--O(n)
+--------------------------
+--------------------------
